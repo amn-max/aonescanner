@@ -17,7 +17,7 @@
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="date">Effective 19 November 2026</p>
+  <p class="date">Effective 29 November 2026</p>
 
   <p>AONE Scanner is a document scanner app for Android made by amnLabs ("amnLabs", "we", "us").
     amnLabs is run by Ayush Naik, an independent developer based in India. This policy explains how
@@ -28,7 +28,7 @@
     <ul>
       <li><strong>Your documents stay on your phone.</strong> Scanning and editing happen on the device, and documents are never uploaded.</li>
       <li><strong>No account, no ads, no advertising ID.</strong> We receive no data from the app.</li>
-      <li><strong>Google's on-device machine-learning runtime</strong>, which the app uses to find document edges, sends Google limited technical usage data, never your images (<a href="#runtime">section 3</a>).</li>
+      <li><strong>Google's on-device machine-learning software</strong>, which the app uses to find document edges and read the text on your pages, sends Google limited technical usage data, never your images or their text (<a href="#runtime">section 3</a>).</li>
       <li><strong>We never sell or share personal data.</strong></li>
     </ul>
   </div>
@@ -54,6 +54,9 @@
     When you import a file, Android's file picker gives the app access only to the files you choose.
     Documents are not included in Android's cloud backup. We cannot see, access or recover your
     documents, and they are never used to train our models.</p>
+  <p><strong>Text on your pages.</strong> So you can copy text, search your documents by the words in
+    them and save searchable PDFs, the app reads the text on your pages, on your phone. What it reads is
+    stored with the document in the app's private storage, deleted with it, and never sent anywhere.</p>
   <p><strong>Sharing is your choice.</strong> A document leaves the app only when you share or save it,
     for example to a messaging app, email or your Downloads folder. The app or service you choose
     handles it under its own terms and privacy policy.</p>
@@ -61,27 +64,34 @@
   <p><strong>Deleting your data.</strong> Delete documents in the app at any time. Uninstalling the app
     removes all of its data from your phone. We hold no copy anywhere.</p>
 
-  <h2 id="runtime">3. Google's machine-learning runtime</h2>
-  <p>To find the edges of documents, the app runs its page-detection model with LiteRT, a
-    machine-learning runtime that Google provides through Google Play services. Your camera images and
-    documents are processed entirely on your phone and are never sent to Google.</p>
-  <p>The runtime does send Google technical data about how it runs, which Google says it uses for
+  <h2 id="runtime">3. Google's machine-learning software</h2>
+  <p>The app uses two pieces of machine-learning software that Google provides through Google Play
+    services, both running on your phone: LiteRT, a runtime that runs the app's page-detection model
+    to find the edges of documents, and ML Kit text recognition, which reads the text on your pages
+    (Google Play services downloads its language models). Your camera images, your documents and the
+    text read from them are processed entirely on your phone and are never sent to Google.</p>
+  <p>This software does send Google technical data about how it runs, which Google says it uses for
     diagnostics and usage analytics:</p>
   <ul>
     <li>device information (manufacturer, model, operating system version and build) and the
       machine-learning hardware available on the device;</li>
-    <li>a device identifier;</li>
+    <li>a device identifier (for text recognition, a per-installation identifier that Google says is
+      not intended to identify a user or a physical device);</li>
     <li>app information (package name and app version);</li>
-    <li>the runtime's configuration, the type of event (such as loading the model or running it),
-      error codes and performance measurements.</li>
+    <li>the software's configuration and version (for text recognition, such as the image format and
+      resolution and the size of its input and output), the type of event (such as downloading or
+      loading a model, or running it), error codes and performance measurements.</li>
   </ul>
-  <p>Google uses this data to measure performance, debug, maintain and improve the runtime, and to
+  <p>Google uses this data to measure performance, debug, maintain and improve the software, and to
     detect misuse or abuse, under the <a href="https://policies.google.com/privacy">Google Privacy
-    Policy</a>. The runtime may also contact Google's servers to receive updates such as bug fixes and
-    hardware compatibility information. amnLabs does not receive this data. Where the GDPR applies, we
-    use this runtime on the basis of our legitimate interest in providing fast, reliable page detection
-    on your device. The app has no setting to turn this off; if you don't want this data sent, please
-    don't use the app.</p>
+    Policy</a>. For text recognition, Google says the data is encrypted in transit and not transferred
+    to third parties. The software may also contact Google's servers to receive updates such as bug
+    fixes, updated models and hardware compatibility information. amnLabs does not receive this data.
+    Where the GDPR applies, we use this software on the basis of our legitimate interest in providing
+    fast, reliable page detection and text reading on your device. The app has no setting to turn this
+    off; if you don't want this data sent, please don't use the app.</p>
+  <p>Languages that ML Kit doesn't read (such as Tamil, Arabic or Russian) are read by Tesseract,
+    open-source software built into the app, which runs entirely on your phone and sends nothing.</p>
 
   <h2>4. When you contact us</h2>
   <p>If you email us, for example with "Send feedback" in the app, we receive your email address, your
@@ -114,6 +124,11 @@
     device (for example its model and Android version), and handles it under the Google Privacy Policy.
     If you choose to update, Google Play downloads and installs the new version. amnLabs receives none
     of this information.</p>
+  <p><strong>Language files.</strong> To read text in some languages, the app downloads that language's
+    file from Google Play the first time a page needs it (or when you add the language in the app),
+    using Google Play's asset delivery. Google Play receives technical information such as which file is
+    requested, the app's version and details of your device, and handles it under the Google Privacy
+    Policy. Your documents and their text are not sent. amnLabs receives none of this information.</p>
 
   <h2>6. This website</h2>
   <p>This website is hosted by GitHub Pages and uses no cookies, analytics or tracking. GitHub may log
