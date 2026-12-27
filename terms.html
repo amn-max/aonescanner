@@ -17,11 +17,12 @@
   </header>
 
   <h1>Terms of Use</h1>
-  <p class="date">Effective 19 November 2026</p>
+  <p class="date">Effective 27 December 2026</p>
 
   <p>These terms are an agreement between you and amnLabs, the developer of AONE Scanner ("the app").
     amnLabs is run by Ayush Naik, an independent developer based in India. By downloading, installing
-    or using the app, you agree to them. If you don't agree, please don't use the app.</p>
+    or using the app (including optional Cloud Backup), you agree to them. If you don't agree, please
+    don't use the app.</p>
 
   <h2>1. Who can use the app</h2>
   <p>You must be at least 13 years old, or older if your country sets a higher minimum age for using an
@@ -29,18 +30,34 @@
     may use the app only with the permission of a parent or guardian, who accepts these terms for
     you.</p>
 
-  <h2>2. Your licence</h2>
-  <p>The app is free. amnLabs gives you a personal, worldwide, non-exclusive, non-transferable licence
-    to install and use the app on Android devices you own or control, for personal or work purposes.
-    You may not copy, modify, distribute, sell, rent or sublicense the app, or reverse engineer or
-    decompile it, except where the law allows this despite these terms.</p>
+  <h2>2. Your licence and pricing</h2>
+  <p>The core local offline app is free, with no ads. amnLabs gives you a personal, worldwide,
+    non-exclusive, non-transferable licence to install and use the app on Android devices you own or
+    control, for personal or work purposes. You may not copy, modify, distribute, sell, rent or
+    sublicense the app, or reverse engineer or decompile it, except where the law allows this despite
+    these terms.</p>
+  <p><strong>Optional Cloud Backup and future paid plans.</strong> Optional Cloud Backup is currently
+    provided free of charge. In the future, amnLabs may offer optional paid or subscription cloud plans
+    or multi-app <code>amnLabs</code> bundles through Google Play Billing while keeping local offline
+    document scanning free. Any paid plan, its price and its billing terms will be shown clearly before
+    you choose to subscribe, and payments, renewals and cancellations will be handled by Google Play
+    under Google Play's terms.</p>
 
-  <h2>3. Your documents and how you use the app</h2>
+  <h2>3. Your documents, optional account and how you use the app</h2>
   <ul>
-    <li>Your documents are yours. amnLabs never receives them and claims no rights to them.</li>
-    <li>You are responsible for what you scan and share. Only scan and share documents you have the
-      right to use. Don't use the app to forge or alter documents, invade anyone's privacy, infringe
-      anyone's intellectual property, or break any law.</li>
+    <li><strong>Your documents are yours.</strong> By default, they stay only on your phone and amnLabs
+      never receives them. If you turn on optional Cloud Backup, you give amnLabs only the technical
+      permission needed to store and sync your scan metadata in Cloud Firestore and transfer your scan
+      files to and from your own Google Drive app folder on your behalf. amnLabs claims no ownership
+      rights to your documents.</li>
+    <li><strong>Optional shared <code>amnLabs</code> account.</strong> Cloud Backup uses Google Sign-In
+      to create a shared <code>amnLabs</code> account designed to work across AONE Scanner and future
+      <code>amnLabs</code> apps. You are responsible for keeping your Google account secure and for
+      activity carried out under it.</li>
+    <li><strong>Lawful use.</strong> You are responsible for what you scan, back up and share. Only
+      scan, store and share documents you have the right to use. Don't use the app or its cloud backup
+      service to forge or alter documents, invade anyone's privacy, infringe anyone's intellectual
+      property, abuse our infrastructure, or break any law.</li>
   </ul>
 
   <h2>4. Check your scans</h2>
@@ -48,27 +65,45 @@
     perfect. Check each scan before you rely on it, especially for official, legal or financial
     submissions.</p>
 
-  <h2>5. Your documents are stored only on your phone</h2>
-  <p>amnLabs keeps no copy of your documents (see the <a href="privacy.html">Privacy Policy</a>).
-    Documents lost with your phone, deleted, or removed when you uninstall the app cannot be recovered
-    by us. Keep copies of important documents somewhere safe.</p>
+  <h2>5. Storage, optional Cloud Backup and deleting cloud data</h2>
+  <p><strong>Local storage by default.</strong> Without optional Cloud Backup enabled, your documents
+    are stored only on your phone (see the <a href="privacy.html">Privacy Policy</a>). Documents lost
+    with your phone, deleted, or removed when you uninstall the app cannot be recovered by us.</p>
+  <p><strong>Optional Cloud Backup.</strong> If you turn on Cloud Backup, your scan images, thumbnails,
+    signatures and markup pictures are stored in your own hidden Google Drive app folder
+    (<code>appDataFolder</code>, subject to your Google Drive storage quota) and scan metadata is
+    synced through Cloud Firestore. Cloud Backup is provided as a sync and convenience feature, not a
+    guaranteed permanent archive. Keep independent copies of critical documents somewhere safe.</p>
+  <p><strong>Full control and deletion.</strong> You can turn off automatic backup, sign out, or
+    permanently delete your AONE Scanner cloud backup and shared <code>amnLabs</code> account at any
+    time inside the app (<strong>Settings → Cloud backup → Delete cloud backup &amp; account</strong>),
+    on the web at <a href="delete-account.html">delete-account.html</a>, or by emailing
+    <a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a>. Deleting cloud data or
+    your account does not delete local scans stored on your phone.</p>
 
   <h2>6. Privacy</h2>
-  <p>The <a href="privacy.html">Privacy Policy</a> explains how personal data is handled. In short, the
-    app collects none.</p>
+  <p>The <a href="privacy.html">Privacy Policy</a> explains how personal data is handled, both when you
+    use the app offline by default (no account, no uploads, no ads) and if you choose to turn on
+    optional Cloud Backup with Google Sign-In.</p>
 
-  <h2>7. Google Play and other services</h2>
-  <p>You get the app through Google Play; your use of Google Play is governed by Google's terms. When
-    you share a document with another app or service, that app's or service's terms apply. amnLabs is
-    not responsible for third-party apps or services.</p>
+  <h2>7. Google Play, Firebase, Google Drive and other services</h2>
+  <p>You get the app (and any future optional paid cloud plans) through Google Play; your use of Google
+    Play is governed by Google's terms. If you enable optional Cloud Backup, it relies on Google
+    Sign-In, Google Firebase (Authentication and Cloud Firestore) and your own Google Drive account
+    (<code>drive.appdata</code>), which are subject to Google's terms and your Google Drive storage
+    limits. When you share a document with another app or service, that app's or service's terms apply.
+    amnLabs is not responsible for third-party apps, services, quota limits or outages.</p>
 
   <h2>8. Ownership</h2>
   <p>The app, its name, logo and design belong to amnLabs. The app includes open-source software that is
     licensed under its own terms; nothing in these terms limits your rights under those licences.</p>
 
   <h2>9. Updates and availability</h2>
-  <p>amnLabs may update the app, change or remove features, or stop offering the app. We work to keep
-    it reliable but cannot promise that it will always be available or free of errors.</p>
+  <p>amnLabs may update the app, change or remove features, introduce optional paid cloud tiers, or
+    stop offering the app or cloud backup. We work to keep the app and cloud backup reliable, but
+    cannot promise that either will always be available, uninterrupted or free of errors. If we make a
+    material change to or discontinue a cloud backup service you actively use, we will give reasonable
+    notice where practicable so you can keep or export your documents.</p>
   <p>The app may tell you when a new version is available on Google Play and offer to install it. Most
     updates are optional. An update that fixes a serious problem, such as a security issue, may be
     needed before you can keep using the app; your documents stay on your phone through any update.</p>
@@ -91,9 +126,13 @@
   <p>If you use the app as a consumer, you also have the benefit of any mandatory rights given to you by
     the law of the country where you live. Nothing in these terms affects those rights.</p>
 
-  <h2>13. Ending these terms</h2>
-  <p>You can stop using the app at any time by uninstalling it. Your licence ends automatically if you
-    break these terms. Sections 3, 5, 8 and 10 to 16 continue to apply after these terms end.</p>
+  <h2>13. Ending these terms and deleting your account</h2>
+  <p>You can stop using the app at any time by uninstalling it. If you enabled optional Cloud Backup,
+    you can sign out or permanently delete your cloud backup and <code>amnLabs</code> account at any
+    time inside the app, via <a href="delete-account.html">delete-account.html</a>, or by emailing us.
+    Your licence ends automatically (and we may suspend or end cloud backup access) if you break these
+    terms or abuse the service. Sections 3, 5, 8 and 10 to 16 continue to apply after these terms
+    end.</p>
 
   <h2>14. Changes to these terms</h2>
   <p>amnLabs may update these terms. The current version is always on this page with its effective
@@ -116,7 +155,7 @@
   <h2>Contact</h2>
   <p><a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a></p>
 
-  <footer>© 2026 amnLabs · <a href="privacy.html">Privacy Policy</a></footer>
+  <footer>© 2026 amnLabs · <a href="privacy.html">Privacy Policy</a> · <a href="delete-account.html">Delete Account</a> · <a href="credits.html">Credits</a></footer>
 </main>
 </body>
 </html>

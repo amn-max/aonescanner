@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AONE Scanner: Private PDF Scanner and Signer for Android</title>
-  <meta name="description" content="Scan documents into sharp PDFs, sign and mark up pages, and make photos and signatures the exact KB size online forms ask for. Free, no account, no ads.">
+  <meta name="description" content="Scan documents into sharp PDFs, sign and mark up pages, and make photos and signatures the exact KB size online forms ask for. Free, offline by default, no ads.">
   <link rel="canonical" href="https://amn-max.github.io/aonescanner/">
   <link rel="alternate" hreflang="en" href="https://amn-max.github.io/aonescanner/">
   <link rel="alternate" hreflang="hi" href="https://amn-max.github.io/aonescanner/hi.html">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AONE Scanner">
   <meta property="og:title" content="AONE Scanner: Private PDF Scanner and Signer for Android">
-  <meta property="og:description" content="Scan, sign and send documents from your phone. Photos and signatures sized for exam and visa forms. Free, no account, no ads.">
+  <meta property="og:description" content="Scan, sign and send documents from your phone. Photos and signatures sized for exam and visa forms. Free, offline by default, no ads.">
   <meta property="og:url" content="https://amn-max.github.io/aonescanner/">
   <meta property="og:image" content="https://amn-max.github.io/aonescanner/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
         "@id": "https://amn-max.github.io/aonescanner/#app",
         "name": "AONE Scanner",
         "alternateName": ["AONE Scanner: PDF Doc Scan", "AONE PDF Scanner"],
-        "description": "A document scanner app for Android by amnLabs. It finds the edges of a page and takes the photo by itself, turns scans into PDF or JPG, lets you draw, write and sign on pages, and makes photos and signatures the exact pixel and KB size that exam, job and visa forms ask for. Documents are processed on the phone and stay there unless the user shares them.",
+        "description": "A document scanner app for Android by amnLabs. It finds the edges of a page and takes the photo by itself, turns scans into PDF or JPG, lets you draw, write and sign on pages, and makes photos and signatures the exact pixel and KB size that exam, job and visa forms ask for. Documents are processed on the phone and stay there unless the user shares them or turns on optional Google Cloud Backup.",
         "url": "https://amn-max.github.io/aonescanner/",
         "installUrl": "https://play.google.com/store/apps/details?id=com.aonescan.scanner",
         "sameAs": ["https://play.google.com/store/apps/details?id=com.aonescan.scanner"],
@@ -44,8 +44,8 @@
         "operatingSystem": "Android 7.0 or later",
         "applicationCategory": "BusinessApplication",
         "applicationSubCategory": "Document scanner",
-        "softwareVersion": "2.1.0",
-        "inLanguage": ["en", "hi"],
+        "softwareVersion": "2.3.1",
+        "inLanguage": ["en", "hi", "es", "pt", "fr", "de", "it", "ru", "ar", "zh-Hans", "zh-Hant", "ja", "ko", "id", "tr", "vi", "th", "pl", "uk", "bn"],
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": { "@id": "https://amn-max.github.io/aonescanner/#amnlabs" },
@@ -68,7 +68,9 @@
           "Add a stamp, logo or photo from the gallery onto a page",
           "Photo and signature at the exact pixels and KB for exam, job and visa forms",
           "Import photos and PDFs",
-          "English and Hindi"
+          "Optional private Google Cloud Backup across devices",
+          "20 languages with right-to-left (Arabic) support",
+          "Built for Android phones, tablets and foldables"
         ]
       }
     ]
@@ -82,10 +84,10 @@
     <h1>AONE Scanner</h1>
     <p class="tagline">Paper in, clean PDF out.</p>
     <p>A document scanner for Android that finds the edges and takes the photo for you. Sign and mark
-      up pages, and make photos and signatures the exact size online forms ask for. Free, with no
-      account and no ads.</p>
+      up pages, and make photos and signatures the exact size online forms ask for. Free, offline by
+      default, with no ads.</p>
     <a class="button" href="https://play.google.com/store/apps/details?id=com.aonescan.scanner">Get it on Google Play</a>
-    <p class="cta-note">Android 7.0 or later · English and हिन्दी (<a href="hi.html">हिंदी में पढ़ें</a>)</p>
+    <p class="cta-note">Android 7.0 or later · 20 languages (<a href="hi.html">हिंदी में पढ़ें</a>)</p>
   </section>
 
   <div class="features">
@@ -107,8 +109,8 @@
     </div>
     <div class="card">
       <h3>Stays on your phone</h3>
-      <p>Scanning, editing and signing happen on the device. Your documents leave your phone only
-        when you share them. Nothing to sign up for. <a href="private-scanner.html">More about privacy</a></p>
+      <p>Scanning, editing and signing happen on the device with no account required — plus optional
+        private Google Cloud Backup if you want to sync across devices. <a href="private-scanner.html">More about privacy</a></p>
     </div>
   </div>
 
@@ -146,16 +148,24 @@
   <h2>Questions</h2>
   <details>
     <summary>Is AONE Scanner free?</summary>
-    <p>Yes. It's free, with no ads, no in-app purchases and no account.</p>
+    <p>Yes. Scanning, editing, signing and exporting offline on your phone are free, with no ads and
+      no account required. Optional Google Cloud Backup is also free right now (we may offer optional
+      paid cloud plans in the future while keeping offline scanning free).</p>
   </details>
   <details>
     <summary>Does it need the internet?</summary>
-    <p>No internet is needed to scan, edit, sign or export. Documents are processed on your phone.</p>
+    <p>No internet is needed to scan, edit, read text, sign or export. Documents are processed on your
+      phone. Internet is used only if you turn on optional Google Cloud Backup or download extra
+      text-recognition language packs.</p>
   </details>
   <details>
     <summary>Where are my documents kept?</summary>
-    <p>In the app's private storage on your phone. They leave it only when you share a file or save it
-      to your Downloads.</p>
+    <p>By default, in the app's private storage on your phone — they leave it only when you share a
+      file or save it to your Downloads. If you choose to turn on optional Google Cloud Backup, your
+      scan images and signatures are backed up privately in your own hidden Google Drive app folder
+      and sync metadata is stored in Cloud Firestore (OCR text is never uploaded), and you can delete
+      your cloud copy and account any time in the app or at
+      <a href="delete-account.html">delete-account.html</a>.</p>
   </details>
   <details>
     <summary>Can I sign a PDF with it?</summary>
@@ -170,7 +180,10 @@
   </details>
   <details>
     <summary>Which languages does it support?</summary>
-    <p>English and Hindi.</p>
+    <p>20 languages (with right-to-left support for Arabic and Android 13+ per-app language
+      selection): English, Hindi, Spanish, Portuguese, French, German, Italian, Russian, Arabic,
+      Simplified Chinese, Traditional Chinese, Japanese, Korean, Indonesian, Turkish, Vietnamese,
+      Thai, Polish, Ukrainian, and Bengali.</p>
   </details>
   <details>
     <summary>Is it the same as other apps called "AOne Scanner"?</summary>
@@ -184,17 +197,17 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "Is AONE Scanner free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It's free, with no ads, no in-app purchases and no account." } },
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Scanning, editing, signing and exporting offline on your phone are free, with no ads and no account required. Optional Google Cloud Backup is also free right now (we may offer optional paid cloud plans in the future while keeping offline scanning free)." } },
       { "@type": "Question", "name": "Does it need the internet?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No internet is needed to scan, edit, sign or export. Documents are processed on your phone." } },
+        "acceptedAnswer": { "@type": "Answer", "text": "No internet is needed to scan, edit, read text, sign or export. Documents are processed on your phone. Internet is used only if you turn on optional Google Cloud Backup or download extra text-recognition language packs." } },
       { "@type": "Question", "name": "Where are my documents kept?",
-        "acceptedAnswer": { "@type": "Answer", "text": "In the app's private storage on your phone. They leave it only when you share a file or save it to your Downloads." } },
+        "acceptedAnswer": { "@type": "Answer", "text": "By default, in the app's private storage on your phone — they leave it only when you share a file or save it to your Downloads. If you choose to turn on optional Google Cloud Backup, your scan images and signatures are backed up privately in your own hidden Google Drive app folder and sync metadata is stored in Cloud Firestore (OCR text is never uploaded), and you can delete your cloud copy and account any time in the app or on the web." } },
       { "@type": "Question", "name": "Can I sign a PDF with it?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Import the PDF or scan the paper, open the page and tap Sign. Draw your signature or scan one you made on paper, then place, resize or turn it. It's saved for next time." } },
       { "@type": "Question", "name": "Can it make my photo and signature the right size for SSC, IBPS, UPSC or NEET?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose Signature or Photo mode in the camera (or pick a picture from your gallery), choose the form, and AONE makes the file at the pixels and KB that form asks for and checks each rule. You can also write your name and the date on the photo." } },
       { "@type": "Question", "name": "Which languages does it support?",
-        "acceptedAnswer": { "@type": "Answer", "text": "English and Hindi." } },
+        "acceptedAnswer": { "@type": "Answer", "text": "20 languages (with right-to-left support for Arabic and Android 13+ per-app language selection): English, Hindi, Spanish, Portuguese, French, German, Italian, Russian, Arabic, Simplified Chinese, Traditional Chinese, Japanese, Korean, Indonesian, Turkish, Vietnamese, Thai, Polish, Ukrainian, and Bengali." } },
       { "@type": "Question", "name": "Is it the same as other apps called \"AOne Scanner\"?",
         "acceptedAnswer": { "@type": "Answer", "text": "No. AONE Scanner is made by amnLabs, and its Google Play package is com.aonescan.scanner. Apps with similar names from other developers aren't related." } }
     ]
@@ -206,6 +219,7 @@
     <div class="links">
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
+      <a href="delete-account.html">Delete Account</a>
       <a href="credits.html">Credits</a>
       <a href="mailto:amnlabs.official@gmail.com">Contact</a>
     </div>

@@ -17,19 +17,19 @@
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="date">Effective 29 November 2026</p>
+  <p class="date">Effective 27 December 2026</p>
 
   <p>AONE Scanner is a document scanner app for Android made by amnLabs ("amnLabs", "we", "us").
     amnLabs is run by Ayush Naik, an independent developer based in India. This policy explains how
-    personal data is handled when you use the AONE Scanner app ("the app"), contact us, or visit this
-    website. It applies to users everywhere.</p>
+    personal data is handled when you use the AONE Scanner app ("the app"), turn on optional cloud
+    backup, contact us, or visit this website. It applies to users everywhere.</p>
 
   <div class="summary">
     <ul>
-      <li><strong>Your documents stay on your phone.</strong> Scanning and editing happen on the device, and documents are never uploaded.</li>
-      <li><strong>No account, no ads, no advertising ID.</strong> We receive no data from the app.</li>
-      <li><strong>Google's on-device machine-learning software</strong>, which the app uses to find document edges and read the text on your pages, sends Google limited technical usage data, never your images or their text (<a href="#runtime">section 3</a>).</li>
-      <li><strong>We never sell or share personal data.</strong></li>
+      <li><strong>Offline by default; your documents stay on your phone.</strong> Scanning, editing, text recognition, and signing happen on the device without an account.</li>
+      <li><strong>Optional Cloud Backup with Google Sign-In.</strong> If you choose to turn it on, your scan images and signatures are backed up privately in your own hidden Google Drive app folder (<code>drive.appdata</code>), while your shared <code>amnLabs</code> account and sync metadata are stored in Firebase / Cloud Firestore (<code>asia-south1</code>, India). OCR text is never uploaded. You can permanently delete your cloud backup and account at any time in the app or at <a href="delete-account.html">delete-account.html</a> (<a href="#cloud-backup">section 3</a>).</li>
+      <li><strong>No ads, no advertising ID, no Firebase Analytics.</strong> We never sell or share personal data.</li>
+      <li><strong>Google's on-device machine-learning software</strong>, which the app uses to find document edges and read the text on your pages, sends Google limited technical usage data, never your images or their text (<a href="#runtime">section 4</a>).</li>
     </ul>
   </div>
 
@@ -38,12 +38,14 @@
     policy (the "controller" under data protection laws such as the GDPR). Contact:
     <a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a>.</p>
 
-  <h2>2. The app</h2>
-  <p><strong>What the app doesn't do.</strong> The app does not send your documents, photos or any
-    personal details to amnLabs or to anyone else, and amnLabs receives no data from it. It has no
-    account system and does not ask for your name, email address, phone number, contacts or location.
-    It contains no ads, does not use an advertising ID, and has no analytics or crash-reporting software
-    of its own.</p>
+  <h2>2. The app (offline by default)</h2>
+  <p><strong>No account required, no ads, no tracking.</strong> By default, AONE Scanner works
+    completely offline with no account. Unless you choose to turn on optional Cloud Backup
+    (<a href="#cloud-backup">section 3</a>), the app does not ask for your name or email address, does
+    not send your documents or personal details to amnLabs or anyone else, and amnLabs receives no
+    data from it. The app never asks for your phone number, contacts or location. It contains no ads,
+    does not use an advertising ID (<code>AD_ID</code>), and has no Firebase Analytics or third-party
+    analytics or crash-reporting software of its own.</p>
   <p><strong>Camera.</strong> The app uses your camera only while the scanner is open, to find the
     edges of documents and take photos. The camera preview is processed in real time on your phone and
     is not recorded, saved or sent anywhere. Only the photos you choose to take are kept. The app does
@@ -52,19 +54,90 @@
     such as identity cards, bills or certificates. They are processed on your phone (edge detection,
     cropping, enhancement) and stored in the app's private storage, which other apps cannot access.
     When you import a file, Android's file picker gives the app access only to the files you choose.
-    Documents are not included in Android's cloud backup. We cannot see, access or recover your
-    documents, and they are never used to train our models.</p>
-  <p><strong>Text on your pages.</strong> So you can copy text, search your documents by the words in
-    them and save searchable PDFs, the app reads the text on your pages, on your phone. What it reads is
-    stored with the document in the app's private storage, deleted with it, and never sent anywhere.</p>
-  <p><strong>Sharing is your choice.</strong> A document leaves the app only when you share or save it,
-    for example to a messaging app, email or your Downloads folder. The app or service you choose
-    handles it under its own terms and privacy policy.</p>
-  <p><strong>Permissions.</strong> The only permission the app asks you for is the camera.</p>
-  <p><strong>Deleting your data.</strong> Delete documents in the app at any time. Uninstalling the app
-    removes all of its data from your phone. We hold no copy anywhere.</p>
+    Documents are excluded from Android's standard OS cloud backup. Unless you opt into Cloud Backup
+    (<a href="#cloud-backup">section 3</a>), we hold no copy of your documents or metadata, and your
+    documents are never used to train our models.</p>
+  <p><strong>Text on your pages (OCR).</strong> So you can copy text, search your documents by the
+    words in them and save searchable PDFs, the app reads the text on your pages on your phone. What
+    it reads (<code>page_text</code>) is stored locally with the document in the app's private storage,
+    deleted with it, and <strong>never uploaded</strong> — even when optional Cloud Backup is enabled.
+    When you restore a backup on another device, text is rebuilt locally on that device.</p>
+  <p><strong>Sharing is your choice.</strong> Outside of optional Cloud Backup if you turn it on, a
+    document leaves the app only when you share or save it, for example to a messaging app, email or
+    your Downloads folder. The app or service you choose handles it under its own terms and privacy
+    policy.</p>
+  <p><strong>Permissions.</strong> The only runtime permission the app asks you for is the camera.
+    Standard network access is used only when you opt into Cloud Backup, download an on-demand
+    text-recognition language file, or check Google Play for updates.</p>
+  <p><strong>Deleting local data.</strong> Delete documents in the app at any time. Uninstalling the
+    app removes all local app data from your phone.</p>
 
-  <h2 id="runtime">3. Google's machine-learning software</h2>
+  <h2 id="cloud-backup">3. Optional Cloud Backup (Google Sign-In, Firebase, and Google Drive)</h2>
+  <p>Cloud Backup is <strong>100% optional</strong>. If you never sign in, none of the services in
+    this section are used and no cloud account is created.</p>
+  <p><strong>Google Sign-In and your shared <code>amnLabs</code> account.</strong> Cloud Backup uses
+    Google Sign-In only (there is no separate username or password). Signing in creates a shared
+    <strong>amnLabs</strong> account (<code>users/{uid}</code>) in Firebase Authentication and Cloud
+    Firestore (project <code>amnlabs-cloud</code>) designed to work across AONE Scanner and future
+    <code>amnLabs</code> apps.</p>
+  <p><strong>What is stored in Firebase Authentication and Cloud Firestore (<code>asia-south1</code>,
+    India):</strong></p>
+  <ul>
+    <li><strong>Account profile:</strong> your Firebase/Google account UID, email address, display
+      name, profile photo URL, sign-in provider (<code>google</code>), account timestamps, the list of
+      <code>amnLabs</code> apps you have used with backup, and (where applicable) your cloud plan or
+      entitlement status.</li>
+    <li><strong>AONE Scanner sync metadata:</strong> document titles, document types (document,
+      signature or photo), creation/update/trash timestamps, page order, image dimensions and SHA-256
+      content hashes, page crop corners, rotation and filter choices, markup vectors and placements
+      (inline up to 128 KB), signature metadata, and sync deletion markers (tombstones) so deletions
+      sync across your devices.</li>
+    <li><strong>Not uploaded:</strong> OCR text (<code>page_text</code>) extracted from your pages is
+      never uploaded to Firebase or Google Drive.</li>
+  </ul>
+  <p><strong>What is stored in your own Google Drive (<code>appDataFolder</code>):</strong></p>
+  <ul>
+    <li>Your canonical scan images, small (~25 KB) preview thumbnails, saved signature PNGs, markup
+      pictures (stamps, logos or photos placed on pages), and oversized (&gt;128 KB) markup JSON files
+      are uploaded directly from your device to your own Google Drive's hidden application data folder
+      (<code>appDataFolder</code>), using Google's non-sensitive <code>drive.appdata</code> scope.</li>
+    <li><strong>Strict scope isolation:</strong> <code>drive.appdata</code> lets AONE Scanner access
+      only its own hidden app folder. AONE Scanner cannot view, list, read or change any other files
+      in your Google Drive. These backup files count against your own Google Drive storage quota, and
+      amnLabs cannot browse or open your Google Drive files.</li>
+  </ul>
+  <p><strong>No analytics or ads.</strong> Firebase Analytics is turned off on the
+    <code>amnlabs-cloud</code> project. Your cloud account and scan metadata are used solely to back
+    up, sync and restore your documents across your devices, never for advertising, profiling or model
+    training.</p>
+  <p><strong>Future optional paid plans.</strong> Cloud Backup is currently free. In the future,
+    amnLabs may offer optional paid or subscription cloud plans or multi-app bundles through Google
+    Play Billing while keeping local offline scanning free. If you purchase a future plan, Google Play
+    processes your payment and amnLabs stores only the subscription entitlement status needed to
+    provide the plan; we never receive your payment card details.</p>
+  <p><strong>Legal basis</strong> (where the GDPR or UK GDPR applies): performing the cloud backup
+    service you chose to activate (contract) and your consent to Google Sign-In and Google Drive
+    <code>drive.appdata</code> access, which you may withdraw at any time by signing out, revoking
+    access in your Google Account settings, or deleting your cloud backup and account.</p>
+  <p><strong>Retention and deletion.</strong> Your cloud backup stays stored only for as long as you
+    keep it enabled. Signing out stops further uploads while leaving your local scans on your phone.
+    You can permanently delete your AONE Scanner cloud backup — or both your cloud backup and your
+    shared <code>amnLabs</code> account — at any time with <strong>zero retention</strong>:</p>
+  <ul>
+    <li><strong>In the app:</strong> open <strong>Settings → Cloud backup → Delete cloud backup &amp;
+      account</strong>.</li>
+    <li><strong>On the web:</strong> visit our self-service deletion page at
+      <a href="delete-account.html">delete-account.html</a> (you can delete AONE Scanner's cloud
+      backup only, or permanently delete both your cloud backup and your shared <code>amnLabs</code>
+      account).</li>
+    <li><strong>By email:</strong> write to
+      <a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a> from your Google
+      account email; we process deletion requests within 7 days.</li>
+  </ul>
+  <p>Deleting your cloud backup or account removes cloud copies immediately and leaves local scans on
+    your phone untouched.</p>
+
+  <h2 id="runtime">4. Google's machine-learning software</h2>
   <p>The app uses two pieces of machine-learning software that Google provides through Google Play
     services, both running on your phone: LiteRT, a runtime that runs the app's page-detection model
     to find the edges of documents, and ML Kit text recognition, which reads the text on your pages
@@ -93,7 +166,7 @@
   <p>Languages that ML Kit doesn't read (such as Tamil, Arabic or Russian) are read by Tesseract,
     open-source software built into the app, which runs entirely on your phone and sends nothing.</p>
 
-  <h2>4. When you contact us</h2>
+  <h2>5. When you contact us</h2>
   <p>If you email us, for example with "Send feedback" in the app, we receive your email address, your
     message, anything you attach, and the usual email details such as the date. We use them only to
     read and answer your message and to improve the app based on your feedback.</p>
@@ -110,7 +183,7 @@
   </ul>
   <p>Please don't email us copies of sensitive documents.</p>
 
-  <h2>5. Google Play</h2>
+  <h2>6. Google Play</h2>
   <p>You download and update the app through Google Play, which Google operates under the
     <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Google gives us aggregated
     statistics, such as the number of installs by country and device type. From users who have agreed
@@ -129,61 +202,86 @@
     using Google Play's asset delivery. Google Play receives technical information such as which file is
     requested, the app's version and details of your device, and handles it under the Google Privacy
     Policy. Your documents and their text are not sent. amnLabs receives none of this information.</p>
+  <p><strong>Play integrity and protection.</strong> Google Play may evaluate the integrity of the app,
+    the device, the Play account and recent integrity-request activity to protect against tampered or
+    unauthorised distribution. This can include whether the device meets basic, device and strong
+    integrity, its Android SDK version, its recent activity level and its Play Protect status. Google
+    processes these verdicts under the Google Privacy Policy. App access risk is not enabled, so the app
+    does not request information about other apps that could capture, overlay or control the screen.
+    amnLabs receives neither these verdict details nor your documents.</p>
 
-  <h2>6. This website</h2>
-  <p>This website is hosted by GitHub Pages and uses no cookies, analytics or tracking. GitHub may log
-    visitors' IP addresses for security purposes under the
+  <h2>7. This website</h2>
+  <p>This website is hosted by GitHub Pages and uses no advertising cookies, analytics or tracking.
+    GitHub may log visitors' IP addresses for security purposes under the
     <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub
-    Privacy Statement</a>.</p>
+    Privacy Statement</a>. If you choose to use the self-service deletion tool on
+    <a href="delete-account.html">delete-account.html</a>, your browser loads Google's Firebase Web SDK
+    and communicates directly with Google Sign-In, Firebase Authentication, Cloud Firestore and Google
+    Drive solely to verify your identity and delete your cloud data and account.</p>
 
-  <h2>7. No selling, sharing or profiling</h2>
+  <h2>8. No selling, sharing or profiling</h2>
   <p>We do not sell personal data, share it for targeted or cross-context behavioural advertising, use
     it for profiling, or make automated decisions about you. The app does not track you across other
     apps or websites, so "Do Not Track" and Global Privacy Control signals have nothing to switch
     off.</p>
 
-  <h2>8. Your rights</h2>
+  <h2>9. Your rights</h2>
   <p>Depending on where you live, you may have rights over your personal data: to access it, correct
     it, delete it, restrict or object to its use, receive a copy of it, withdraw consent, and not be
     treated differently for using these rights. These include rights under the EU and UK GDPR, the
     California Consumer Privacy Act and other US state laws, Brazil's LGPD, Canada's PIPEDA, India's
     Digital Personal Data Protection Act, 2023 and similar laws.</p>
-  <p>The only personal data amnLabs may hold about you is email you sent us. To make a request about
-    it, email <a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a>. We will reply
-    within one month, or sooner where the law requires, and may ask you to confirm the request comes
-    from you. For the runtime data described in <a href="#runtime">section 3</a> and for Google Play,
-    Google holds the data; you can use Google's privacy tools described in the Google Privacy
-    Policy.</p>
+  <p>If you enabled optional Cloud Backup, you can export your documents inside the app and delete
+    your cloud backup and <code>amnLabs</code> account directly in <strong>Settings → Cloud backup →
+    Delete cloud backup &amp; account</strong> or on <a href="delete-account.html">delete-account.html</a>.
+    For any other request regarding your cloud account metadata or emails you sent us, email
+    <a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a>. We will reply within
+    one month (and process account deletion requests within 7 days), or sooner where the law requires,
+    and may ask you to confirm the request comes from you. For the runtime data described in
+    <a href="#runtime">section 4</a>, Google Play, and your Google Drive account, Google holds the
+    data under the Google Privacy Policy and provides its own privacy controls.</p>
   <p>You can also complain to a data protection authority, such as the supervisory authority where you
     live in the EU, the UK Information Commissioner's Office, or the Data Protection Board of India.</p>
 
-  <h2>9. Children</h2>
-  <p>The app is a general-purpose tool and is not directed at children under 13. It has no account and
-    asks no one for personal information, and amnLabs does not knowingly collect personal data from
-    children. If you believe a child has sent us personal data by email, contact us and we will delete
-    it.</p>
+  <h2>10. Children</h2>
+  <p>The app is a general-purpose tool and is not directed at children under 13 (or the minimum age
+    required in your country to consent to digital services). By default, the app uses no account and
+    asks no one for personal information, and optional Cloud Backup requires a Google account. amnLabs
+    does not knowingly collect personal data from children. If you believe a child has created a cloud
+    backup account or sent us personal data by email, contact us at
+    <a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a> and we will delete it
+    promptly.</p>
 
-  <h2>10. Security</h2>
-  <p>Your documents stay in the app's private storage, which Android keeps separate from other apps,
-    and the app never transmits them. Use a screen lock to protect your phone. Emails you send us are
-    protected by our email provider's security, and only we access them, to answer you.</p>
+  <h2>11. Security</h2>
+  <p>On your phone, documents stay in the app's private storage, which Android keeps separate from
+    other apps; use a screen lock to protect your device. When you turn on optional Cloud Backup, all
+    data sent between your device, Firebase / Cloud Firestore and Google Drive is encrypted in transit
+    over HTTPS/TLS. Cloud Firestore security rules restrict every document and collection strictly to
+    your authenticated account UID, Firebase refresh tokens are stored using Android hardware-backed
+    keystore encryption on your phone, and scan binaries live privately inside your own Google Drive
+    <code>appDataFolder</code>. Emails you send us are protected by our email provider's security, and
+    only we access them, to answer you.</p>
 
-  <h2>11. International transfers</h2>
-  <p>amnLabs is based in India. If you email us, your message is handled in India and stored by Google
-    on servers that may be in other countries. Google may also process the runtime data in
-    <a href="#runtime">section 3</a> outside your country. Where the law requires a basis for such
-    transfers, we rely on the safeguards provided by Google or, for your emails, on the transfer being
-    necessary to answer the message you sent us.</p>
+  <h2>12. International transfers</h2>
+  <p>amnLabs is based in India. If you turn on optional Cloud Backup, your account profile and scan
+    sync metadata in Cloud Firestore are stored in Google Cloud's <code>asia-south1</code> (Mumbai,
+    India) region, while Firebase Authentication and your Google Drive <code>appDataFolder</code> are
+    operated by Google on servers that may be located outside your country. If you email us, your
+    message is handled in India and stored by Google on servers that may be in other countries. Google
+    may also process the runtime data in <a href="#runtime">section 4</a> outside your country. Where
+    the law requires a basis for international transfers, we rely on Google's data-transfer safeguards
+    or on the transfer being necessary to provide the cloud backup you enabled or to answer the
+    message you sent us.</p>
 
-  <h2>12. Changes to this policy</h2>
+  <h2>13. Changes to this policy</h2>
   <p>If this policy changes, we will post the new version here with a new effective date. If a change
     affects how the app handles data, we will update this policy before releasing that version of the
     app and mention it in the app's release notes.</p>
 
-  <h2>13. Contact</h2>
+  <h2>14. Contact</h2>
   <p>Questions or requests about privacy: <a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a>.</p>
 
-  <footer>© 2026 amnLabs · <a href="terms.html">Terms of Use</a> · <a href="credits.html">Credits</a></footer>
+  <footer>© 2026 amnLabs · <a href="terms.html">Terms of Use</a> · <a href="delete-account.html">Delete Account</a> · <a href="credits.html">Credits</a></footer>
 </main>
 </body>
 </html>

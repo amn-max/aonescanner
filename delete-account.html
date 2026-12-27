@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Account &amp; Cloud Data · AONE Scanner</title>
+  <meta name="description" content="Permanently delete your AONE Scanner cloud backup and amnLabs account directly on the web, in the Android app, or by email.">
+  <link rel="canonical" href="https://amn-max.github.io/aonescanner/delete-account.html">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --danger: #c62828;
+      --danger-hover: #a81f1f;
+      --danger-bg: #fef2f2;
+      --danger-line: #f5c2c2;
+      --success-bg: #eefaf2;
+      --success-line: #b7e4c7;
+      --success-text: #155724;
+      --warn-bg: #fff8e6;
+      --warn-line: #f2d388;
+      --warn-text: #7a5200;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --danger: #ef5350;
+        --danger-hover: #ff6b68;
+        --danger-bg: #2c1618;
+        --danger-line: #61292d;
+        --success-bg: #12261a;
+        --success-line: #275c3a;
+        --success-text: #9be7b5;
+        --warn-bg: #2b2210;
+        --warn-line: #664d16;
+        --warn-text: #ffd67a;
+      }
+    }
+
+    .tool-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 18px 0 24px;
+    }
+
+    .tool-box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .tool-box p {
+      margin: 0 0 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font: 600 15px/1.25 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      cursor: pointer;
+      transition: opacity 0.15s, background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    .btn-link {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      color: var(--blue);
+      font: 500 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .account-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .account-meta {
+      font-size: 15px;
+    }
+
+    .account-meta strong {
+      display: block;
+      word-break: break-word;
+    }
+
+    .account-meta span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .action-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .action-card.danger-card {
+      border-color: var(--danger-line);
+      background: var(--danger-bg);
+    }
+
+    .action-card h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .action-card p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .status-box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 15px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      white-space: pre-line;
+    }
+
+    .status-box.info {
+      border-color: var(--line);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .status-box.success {
+      border-color: var(--success-line);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-box.warn {
+      border-color: var(--warn-line);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .status-box.error {
+      border-color: var(--danger-line);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <a class="name" href="./">AONE Scanner</a>
+    <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </header>
+
+  <h1>Delete your cloud backup &amp; amnLabs account</h1>
+  <p class="date">AONE Scanner by amnLabs (<code>com.aonescan.scanner</code>)</p>
+
+  <p>AONE Scanner works offline with no account by default. If you turned on optional
+    <strong>Cloud Backup</strong> with Google Sign-In, you can permanently delete your AONE Scanner
+    cloud backup — or both your cloud backup and your entire shared <strong>amnLabs</strong> account —
+    right here on the web, inside the Android app, or by email.</p>
+
+  <div class="summary">
+    <ul>
+      <li><strong>Deleted immediately with zero retention:</strong> backed-up scan files in your Google Drive app folder, AONE Scanner metadata in Cloud Firestore, and (if you choose full deletion) your shared <code>amnLabs</code> profile and Firebase Authentication account.</li>
+      <li><strong>Stays on your phone:</strong> local scans, PDFs, signatures, and OCR text saved on your Android device are never touched.</li>
+      <li><strong>Never signed in?</strong> Then you do not have an <code>amnLabs</code> account or any cloud backup data to delete.</li>
+    </ul>
+  </div>
+
+  <h2>1. What is deleted, what stays, and retention</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Delete cloud backup only</th>
+          <th>Delete cloud backup &amp; amnLabs account</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Google Drive (<code>appDataFolder</code>)</strong><br><small>Canonical scan images, ~25 KB preview thumbnails, saved signature PNGs, markup pictures, and oversized (&gt;128 KB) markup JSON files</small></td>
+          <td>Deleted immediately</td>
+          <td>Deleted immediately</td>
+        </tr>
+        <tr>
+          <td><strong>Cloud Firestore — AONE Scanner metadata</strong><br><small>Document titles, kinds, timestamps, page crop/rotation/filter edits, page order, markup vectors/placements, signature metadata, and sync deletion markers (<code>asia-south1</code>, India)</small></td>
+          <td>Deleted immediately</td>
+          <td>Deleted immediately</td>
+        </tr>
+        <tr>
+          <td><strong>Shared <code>amnLabs</code> account</strong><br><small><code>users/{uid}</code> profile (Google UID, email, display name, photo URL, active apps) and Firebase Authentication account</small></td>
+          <td>Kept (usable for future <code>amnLabs</code> apps)</td>
+          <td>Deleted immediately</td>
+        </tr>
+        <tr>
+          <td><strong>Local data on your phone</strong><br><small>Scans, PDFs, signatures, and on-device OCR text</small></td>
+          <td>Untouched on your phone</td>
+          <td>Untouched on your phone</td>
+        </tr>
+        <tr>
+          <td><strong>Retention period</strong></td>
+          <td><strong>Zero retention</strong> — permanently removed immediately</td>
+          <td><strong>Zero retention</strong> — permanently removed immediately</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">OCR text read from your pages is never uploaded to the cloud. Support emails you
+    previously sent to <code>amnlabs.official@gmail.com</code> are stored separately in Gmail; ask us
+    by email if you would also like those deleted.</p>
+
+  <h2>2. Delete directly on the web</h2>
+  <div class="tool-box" id="deletion-tool">
+    <div id="panel-signed-out">
+      <h3>Sign in to verify your Google account</h3>
+      <p>Sign in with the same Google account you used in AONE Scanner. Google will ask for access
+        only to your basic account identity and AONE Scanner's hidden Google Drive app folder
+        (<code>drive.appdata</code>) so this page can erase your cloud backup files directly from your
+        browser.</p>
+      <button type="button" class="btn btn-primary" id="btn-sign-in">Sign in with Google</button>
+      <noscript>
+        <div class="status-box warn">
+          JavaScript is disabled in your browser. You can still delete your cloud backup and account
+          inside the AONE Scanner app (Settings → Cloud backup → Delete cloud backup &amp; account) or
+          by emailing <a href="mailto:amnlabs.official@gmail.com">amnlabs.official@gmail.com</a>.
+        </div>
+      </noscript>
+    </div>
+
+    <div id="panel-signed-in" class="hidden">
+      <div class="account-bar">
+        <div class="account-meta">
+          <strong id="account-email"></strong>
+          <span id="account-uid"></span>
+        </div>
+        <button type="button" class="btn-link" id="btn-sign-out">Sign out / switch account</button>
+      </div>
+
+      <div id="drive-scope-warning" class="status-box warn hidden">
+        Google Drive app-data permission was not granted during sign-in, so this page cannot list or
+        delete files in your hidden Google Drive app folder yet. Click "Sign out / switch account",
+        sign in again, and allow Google Drive app data access.
+      </div>
+
+      <div id="reauth-box" class="action-card danger-card hidden">
+        <h4>Confirm your Google sign-in to finish deleting your account</h4>
+        <p>Your AONE Scanner cloud backup files and Firestore metadata have been deleted. Google
+          requires a fresh sign-in to permanently remove your <code>amnLabs</code> Firebase
+          Authentication account.</p>
+        <button type="button" class="btn btn-danger" id="btn-finish-auth-delete">Re-verify with Google &amp; finish deleting account</button>
+      </div>
+
+      <div class="action-grid" id="action-cards">
+        <div class="action-card">
+          <h4>Option A — Delete AONE Scanner cloud backup only</h4>
+          <p>Deletes all AONE Scanner scan files from your Google Drive <code>appDataFolder</code> and
+            all AONE Scanner metadata from Cloud Firestore, while keeping your shared
+            <code>amnLabs</code> account.</p>
+          <button type="button" class="btn btn-secondary" id="btn-delete-backup">Delete AONE Scanner cloud backup only</button>
+        </div>
+
+        <div class="action-card danger-card">
+          <h4>Option B — Delete cloud backup &amp; amnLabs account permanently</h4>
+          <p>Permanently deletes all AONE Scanner files in Google Drive, all AONE Scanner metadata and
+            your <code>amnLabs</code> user profile in Cloud Firestore, and your Firebase Authentication
+            account.</p>
+          <button type="button" class="btn btn-danger" id="btn-delete-account">Delete cloud backup &amp; amnLabs account permanently</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="status-box" class="status-box info hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <h2>3. Delete inside the AONE Scanner app</h2>
+  <ol class="steps">
+    <li>Open <strong>AONE Scanner</strong> on your Android device.</li>
+    <li>Go to <strong>Settings → Cloud backup</strong>.</li>
+    <li>Tap <strong>Delete cloud backup &amp; account</strong> and confirm <strong>Delete forever</strong>.</li>
+  </ol>
+  <p>Your Google Drive backup files, Cloud Firestore metadata, and <code>amnLabs</code> account are
+    deleted immediately, and your local scans stay safely on your phone. To also remove local scans,
+    delete them inside the app or uninstall AONE Scanner.</p>
+
+  <h2>4. Request deletion by email</h2>
+  <p>If you cannot sign in or prefer manual assistance, email
+    <a href="mailto:amnlabs.official@gmail.com?subject=AONE%20Scanner%20Account%20and%20Cloud%20Data%20Deletion">amnlabs.official@gmail.com</a>
+    from the Google email address linked to your backup with the subject
+    <em>"AONE Scanner Account and Cloud Data Deletion"</em>. We will verify your request and delete
+    your <code>amnLabs</code> account and Cloud Firestore data within <strong>7 days</strong>.</p>
+  <p class="note">Because your Google Drive <code>appDataFolder</code> belongs exclusively to your
+    Google account, amnLabs cannot access it on your behalf. If you delete by email instead of using
+    the app or web tool above, you can also clear any hidden Drive app data directly in
+    <a href="https://drive.google.com/drive/settings">Google Drive Settings → Manage apps</a> (find
+    <strong>amnLabs</strong> or <strong>AONE Scanner</strong> → <em>Options → Delete hidden app data</em>).</p>
+
+  <footer>© 2026 amnLabs · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="credits.html">Credits</a></footer>
+</main>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    reauthenticateWithPopup,
+    deleteUser,
+    signOut,
+  } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyAhmQEM84QYNkzeQYTDhuwmX_lpJMgg194',
+    authDomain: 'amnlabs-cloud.firebaseapp.com',
+    projectId: 'amnlabs-cloud',
+  };
+
+  const PROJECT_ID = 'amnlabs-cloud';
+  const CLOUD_APP_ID = 'aone-scanner';
+  const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)`;
+  const DOC_ROOT = `projects/${PROJECT_ID}/databases/(default)/documents`;
+  const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
+  const APP_COLLECTIONS = ['pages', 'documents', 'signatures', 'tombstones'];
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const elPanelSignedOut = document.getElementById('panel-signed-out');
+  const elPanelSignedIn = document.getElementById('panel-signed-in');
+  const elAccountEmail = document.getElementById('account-email');
+  const elAccountUid = document.getElementById('account-uid');
+  const elDriveWarning = document.getElementById('drive-scope-warning');
+  const elReauthBox = document.getElementById('reauth-box');
+  const elActionCards = document.getElementById('action-cards');
+  const elStatus = document.getElementById('status-box');
+
+  const btnSignIn = document.getElementById('btn-sign-in');
+  const btnSignOut = document.getElementById('btn-sign-out');
+  const btnDeleteBackup = document.getElementById('btn-delete-backup');
+  const btnDeleteAccount = document.getElementById('btn-delete-account');
+  const btnFinishAuthDelete = document.getElementById('btn-finish-auth-delete');
+
+  const state = {
+    user: null,
+    idToken: null,
+    driveAccessToken: null,
+    busy: false,
+    pendingFinalDeleteSummary: null,
+  };
+
+  function createProvider(loginHint) {
+    const provider = new GoogleAuthProvider();
+    provider.addScope('https://www.googleapis.com/auth/drive.appdata');
+    const params = { prompt: 'select_account' };
+    if (loginHint) {
+      params.login_hint = loginHint;
+    }
+    provider.setCustomParameters(params);
+    return provider;
+  }
+
+  function setStatus(message, kind = 'info') {
+    if (!message) {
+      elStatus.textContent = '';
+      elStatus.classList.add('hidden');
+      return;
+    }
+    elStatus.textContent = message;
+    elStatus.className = `status-box ${kind}`;
+    elStatus.classList.remove('hidden');
+  }
+
+  function setBusy(busy) {
+    state.busy = busy;
+    btnSignIn.disabled = busy;
+    btnSignOut.disabled = busy;
+    btnDeleteBackup.disabled = busy;
+    btnDeleteAccount.disabled = busy;
+    btnFinishAuthDelete.disabled = busy;
+  }
+
+  function renderView() {
+    if (!state.user) {
+      elPanelSignedOut.classList.remove('hidden');
+      elPanelSignedIn.classList.add('hidden');
+      elReauthBox.classList.add('hidden');
+      elActionCards.classList.remove('hidden');
+      return;
+    }
+    elPanelSignedOut.classList.add('hidden');
+    elPanelSignedIn.classList.remove('hidden');
+    elAccountEmail.textContent = state.user.email || '(No email on account)';
+    elAccountUid.textContent = `amnLabs ID: ${state.user.uid}`;
+    if (!state.driveAccessToken && !state.pendingFinalDeleteSummary) {
+      elDriveWarning.classList.remove('hidden');
+    } else {
+      elDriveWarning.classList.add('hidden');
+    }
+    if (state.pendingFinalDeleteSummary) {
+      elReauthBox.classList.remove('hidden');
+      elActionCards.classList.add('hidden');
+    } else {
+      elReauthBox.classList.add('hidden');
+      elActionCards.classList.remove('hidden');
+    }
+  }
+
+  function formatAuthError(err) {
+    const code = err && typeof err.code === 'string' ? err.code : '';
+    if (code === 'auth/popup-blocked') {
+      return 'Your browser blocked the Google sign-in pop-up. Please allow pop-ups for this page and try again, or delete inside the AONE Scanner app (Settings → Cloud backup → Delete cloud backup & account).';
+    }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      return 'Sign-in was cancelled. Nothing was deleted.';
+    }
+    if (code === 'auth/network-request-failed') {
+      return 'Could not reach Google right now. Check your internet connection and try again.';
+    }
+    if (code === 'auth/unauthorized-domain') {
+      return 'Web sign-in is only enabled on the official page at https://amn-max.github.io/aonescanner/delete-account.html.';
+    }
+    if (code === 'auth/requires-recent-login') {
+      return 'Google requires a fresh sign-in before permanently deleting your account. Please re-verify with Google and try again.';
+    }
+    return err && err.message ? err.message : 'An unexpected error occurred. Please try again.';
+  }
+
+  async function listAllDriveAppDataFiles(accessToken, onCount) {
+    const files = [];
+    let pageToken = '';
+    do {
+      const params = new URLSearchParams({
+        spaces: 'appDataFolder',
+        fields: 'nextPageToken,files(id,name)',
+        pageSize: '1000',
+      });
+      if (pageToken) {
+        params.set('pageToken', pageToken);
+      }
+      const res = await fetch(`${DRIVE_API}?${params.toString()}`, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => '');
+        const err = new Error(
+          res.status === 401 || res.status === 403
+            ? 'Google Drive app-data permission was missing or expired. Please sign out, sign in again, and allow Google Drive app data access so your backed-up scan files can be deleted.'
+            : `Google Drive list failed (HTTP ${res.status}): ${body || res.statusText}`,
+        );
+        err.httpStatus = res.status;
+        throw err;
+      }
+      const data = await res.json();
+      if (Array.isArray(data.files)) {
+        for (const f of data.files) {
+          if (f && f.id) {
+            files.push(f);
+          }
+        }
+      }
+      pageToken = data.nextPageToken || '';
+      if (onCount) {
+        onCount(files.length);
+      }
+    } while (pageToken);
+    return files;
+  }
+
+  async function deleteAllDriveFiles(accessToken, files, onProgress) {
+    let deleted = 0;
+    const concurrency = 8;
+    for (let i = 0; i < files.length; i += concurrency) {
+      const batch = files.slice(i, i + concurrency);
+      await Promise.all(
+        batch.map(async (file) => {
+          const res = await fetch(`${DRIVE_API}/${encodeURIComponent(file.id)}`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${accessToken}` },
+          });
+          if (res.ok || res.status === 404) {
+            deleted += 1;
+            return;
+          }
+          const body = await res.text().catch(() => '');
+          const err = new Error(
+            res.status === 401 || res.status === 403
+              ? 'Google Drive permission expired during deletion. Please sign in again and retry.'
+              : `Could not delete Drive file (HTTP ${res.status}): ${body || res.statusText}`,
+          );
+          err.httpStatus = res.status;
+          throw err;
+        }),
+      );
+      if (onProgress) {
+        onProgress(deleted, files.length);
+      }
+    }
+    return deleted;
+  }
+
+  async function listAllFirestoreDocNames(idToken, collectionPath) {
+    const names = [];
+    let pageToken = '';
+    do {
+      const params = new URLSearchParams({
+        pageSize: '300',
+        'mask.fieldPaths': '__name__',
+      });
+      if (pageToken) {
+        params.set('pageToken', pageToken);
+      }
+      const url = `${FIRESTORE_BASE}/documents/${collectionPath}?${params.toString()}`;
+      const res = await fetch(url, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${idToken}` },
+      });
+      if (res.status === 404) {
+        break;
+      }
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try {
+          const json = await res.json();
+          if (json && json.error && json.error.message) {
+            detail = json.error.message;
+          }
+        } catch {}
+        throw new Error(`Could not read Cloud Firestore data (${detail}).`);
+      }
+      const data = await res.json();
+      if (Array.isArray(data.documents)) {
+        for (const doc of data.documents) {
+          if (doc && doc.name) {
+            names.push(doc.name);
+          }
+        }
+      }
+      pageToken = data.nextPageToken || '';
+    } while (pageToken);
+    return names;
+  }
+
+  async function deleteFirestoreDocNames(idToken, docNames, onProgress) {
+    let deleted = 0;
+    const chunkSize = 400;
+    for (let i = 0; i < docNames.length; i += chunkSize) {
+      const chunk = docNames.slice(i, i + chunkSize);
+      const writes = chunk.map((name) => ({ delete: name }));
+      const res = await fetch(`${FIRESTORE_BASE}/documents:commit`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ writes }),
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try {
+          const json = await res.json();
+          if (json && json.error && json.error.message) {
+            detail = json.error.message;
+          }
+        } catch {}
+        throw new Error(`Could not delete Cloud Firestore data (${detail}).`);
+      }
+      deleted += chunk.length;
+      if (onProgress) {
+        onProgress(deleted, docNames.length);
+      }
+    }
+    return deleted;
+  }
+
+  async function handleSignIn() {
+    if (state.busy) {
+      return;
+    }
+    setBusy(true);
+    setStatus('Opening Google Sign-In…', 'info');
+    try {
+      const result = await signInWithPopup(auth, createProvider());
+      const user = result.user;
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      const idToken = await user.getIdToken(true);
+
+      state.user = user;
+      state.idToken = idToken;
+      state.driveAccessToken = credential && credential.accessToken ? credential.accessToken : null;
+      state.pendingFinalDeleteSummary = null;
+
+      renderView();
+      setStatus(
+        state.driveAccessToken
+          ? `Signed in as ${user.email || user.uid}. Choose a deletion option below.`
+          : `Signed in as ${user.email || user.uid}, but Google Drive app-data access was not granted.`,
+        state.driveAccessToken ? 'info' : 'warn',
+      );
+    } catch (err) {
+      setStatus(formatAuthError(err), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleSignOut() {
+    if (state.busy) {
+      return;
+    }
+    setBusy(true);
+    try {
+      await signOut(auth).catch(() => {});
+      state.user = null;
+      state.idToken = null;
+      state.driveAccessToken = null;
+      state.pendingFinalDeleteSummary = null;
+      renderView();
+      setStatus('Signed out.', 'info');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function runDeletion(deleteAccount) {
+    if (state.busy || !state.user) {
+      return;
+    }
+    const email = state.user.email || state.user.uid;
+    const confirmMessage = deleteAccount
+      ? `Permanently delete your AONE Scanner cloud backup AND your amnLabs account for ${email}?\n\nThis will immediately remove:\n• All backed-up scan images, thumbnails, signatures, and markup files in Google Drive\n• All AONE Scanner metadata and your amnLabs profile in Cloud Firestore\n• Your amnLabs Firebase Authentication account\n\nLocal scans on your phone stay untouched. This cannot be undone.`
+      : `Delete your AONE Scanner cloud backup for ${email}?\n\nThis will permanently remove all AONE Scanner scan files in Google Drive and all AONE Scanner metadata in Cloud Firestore. Your shared amnLabs account and local scans on your phone will stay untouched.\n\nThis cannot be undone.`;
+
+    if (!window.confirm(confirmMessage)) {
+      return;
+    }
+
+    let skipDrive = false;
+    if (!state.driveAccessToken) {
+      const proceedWithoutDrive = window.confirm(
+        'Google Drive app-data permission was not granted during sign-in, so this page cannot delete files inside your hidden Google Drive app folder.\n\nClick OK to continue deleting your Cloud Firestore metadata' +
+          (deleteAccount ? ' and amnLabs account' : '') +
+          ' anyway (you can clear hidden app data separately in Google Drive Settings → Manage apps), or Cancel to sign in again and allow Drive access.',
+      );
+      if (!proceedWithoutDrive) {
+        return;
+      }
+      skipDrive = true;
+    }
+
+    setBusy(true);
+    try {
+      const uid = state.user.uid;
+      const encodedUid = encodeURIComponent(uid);
+      state.idToken = await state.user.getIdToken(true);
+
+      // Step 1: Delete all files in the user's hidden Google Drive appDataFolder.
+      let deletedDriveCount = 0;
+      let driveNote = '';
+      if (!skipDrive) {
+        setStatus('Step 1 of ' + (deleteAccount ? '3' : '2') + ': Checking Google Drive backup folder…', 'info');
+        try {
+          const driveFiles = await listAllDriveAppDataFiles(state.driveAccessToken, (found) => {
+            setStatus(
+              `Step 1 of ${deleteAccount ? '3' : '2'}: Found ${found} file(s) in Google Drive appDataFolder…`,
+              'info',
+            );
+          });
+          if (driveFiles.length > 0) {
+            setStatus(
+              `Step 1 of ${deleteAccount ? '3' : '2'}: Deleting ${driveFiles.length} Google Drive backup file(s)…`,
+              'info',
+            );
+            deletedDriveCount = await deleteAllDriveFiles(
+              state.driveAccessToken,
+              driveFiles,
+              (done, total) => {
+                setStatus(
+                  `Step 1 of ${deleteAccount ? '3' : '2'}: Deleting Google Drive backup files (${done} / ${total})…`,
+                  'info',
+                );
+              },
+            );
+          }
+        } catch (driveErr) {
+          if (driveErr && (driveErr.httpStatus === 401 || driveErr.httpStatus === 403)) {
+            const proceedAfterDriveErr = window.confirm(
+              'Google Drive app-data permission was missing or revoked, so Drive backup files could not be deleted automatically.\n\nClick OK to still delete your Cloud Firestore metadata' +
+                (deleteAccount ? ' and amnLabs account' : '') +
+                ' now (you can remove any remaining hidden files in Google Drive Settings → Manage apps), or Cancel to stop.',
+            );
+            if (!proceedAfterDriveErr) {
+              throw driveErr;
+            }
+            skipDrive = true;
+          } else {
+            throw driveErr;
+          }
+        }
+      }
+      if (skipDrive) {
+        driveNote = ' (Google Drive appDataFolder was skipped because Drive permission was not granted — you can clear hidden app data in Google Drive Settings → Manage apps.)';
+      }
+
+      // Step 2: Delete all AONE Scanner Cloud Firestore records (and user profile if full delete).
+      setStatus(`Step 2 of ${deleteAccount ? '3' : '2'}: Listing Cloud Firestore metadata…`, 'info');
+      const docNames = [];
+      for (const col of APP_COLLECTIONS) {
+        const colPath = `users/${encodedUid}/apps/${CLOUD_APP_ID}/${col}`;
+        const found = await listAllFirestoreDocNames(state.idToken, colPath);
+        docNames.push(...found);
+      }
+      const subdocCount = docNames.length;
+      docNames.push(`${DOC_ROOT}/users/${encodedUid}/apps/${CLOUD_APP_ID}`);
+      if (deleteAccount) {
+        docNames.push(`${DOC_ROOT}/users/${encodedUid}`);
+      }
+
+      setStatus(
+        `Step 2 of ${deleteAccount ? '3' : '2'}: Deleting Cloud Firestore metadata (${docNames.length} record(s))…`,
+        'info',
+      );
+      await deleteFirestoreDocNames(state.idToken, docNames, (done, total) => {
+        setStatus(
+          `Step 2 of ${deleteAccount ? '3' : '2'}: Deleting Cloud Firestore metadata (${done} / ${total})…`,
+          'info',
+        );
+      });
+
+      if (!deleteAccount) {
+        setStatus(
+          `Done. Permanently deleted ${deletedDriveCount} Google Drive backup file(s) and ${subdocCount} AONE Scanner Firestore item(s) for ${email}.${driveNote}\n\nYour shared amnLabs account was kept, and local scans on your phone were not touched.`,
+          'success',
+        );
+        return;
+      }
+
+      // Step 3: Permanently delete the Firebase Authentication account.
+      setStatus('Step 3 of 3: Deleting your amnLabs account…', 'info');
+      try {
+        await deleteUser(state.user);
+      } catch (err) {
+        if (err && err.code === 'auth/requires-recent-login') {
+          state.pendingFinalDeleteSummary = {
+            email,
+            deletedDriveCount,
+            subdocCount,
+            driveNote,
+          };
+          renderView();
+          setStatus(
+            `Deleted ${deletedDriveCount} Google Drive file(s) and ${subdocCount} AONE Scanner Firestore item(s).${driveNote} Click "Re-verify with Google & finish deleting account" above to complete deleting your amnLabs account.`,
+            'warn',
+          );
+          return;
+        }
+        throw err;
+      }
+
+      await signOut(auth).catch(() => {});
+      state.user = null;
+      state.idToken = null;
+      state.driveAccessToken = null;
+      state.pendingFinalDeleteSummary = null;
+      renderView();
+      setStatus(
+        `Done. Permanently deleted ${deletedDriveCount} Google Drive backup file(s), ${subdocCount} AONE Scanner Firestore item(s), your amnLabs profile, and your Firebase Authentication account (${email}).${driveNote}\n\nLocal scans on your phone were not touched.`,
+        'success',
+      );
+    } catch (err) {
+      setStatus(formatAuthError(err), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleFinishAuthDelete() {
+    if (state.busy || !state.user || !state.pendingFinalDeleteSummary) {
+      return;
+    }
+    const summary = state.pendingFinalDeleteSummary;
+    setBusy(true);
+    setStatus('Opening Google Sign-In to confirm account deletion…', 'info');
+    try {
+      await reauthenticateWithPopup(state.user, createProvider(state.user.email));
+      setStatus('Deleting your amnLabs account…', 'info');
+      await deleteUser(auth.currentUser || state.user);
+      await signOut(auth).catch(() => {});
+      state.user = null;
+      state.idToken = null;
+      state.driveAccessToken = null;
+      state.pendingFinalDeleteSummary = null;
+      renderView();
+      setStatus(
+        `Done. Permanently deleted ${summary.deletedDriveCount} Google Drive backup file(s), ${summary.subdocCount} AONE Scanner Firestore item(s), your amnLabs profile, and your Firebase Authentication account (${summary.email}).${summary.driveNote || ''}\n\nLocal scans on your phone were not touched.`,
+        'success',
+      );
+    } catch (err) {
+      setStatus(formatAuthError(err), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  btnSignIn.addEventListener('click', handleSignIn);
+  btnSignOut.addEventListener('click', handleSignOut);
+  btnDeleteBackup.addEventListener('click', () => runDeletion(false));
+  btnDeleteAccount.addEventListener('click', () => runDeletion(true));
+  btnFinishAuthDelete.addEventListener('click', handleFinishAuthDelete);
+
+  renderView();
+</script>
+</body>
+</html>
